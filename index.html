@@ -16,7 +16,7 @@ h2{font-size:29px;margin:34px 0 18px}.cards,.files{display:grid;grid-template-co
 <g transform="translate(24 76)" stroke="#aeebdb" stroke-width="2.6" fill="#21505a"><path d="M0 13v63c0 18 78 18 78 0V13"/><ellipse cx="39" cy="13" rx="39" ry="13"/><path d="M0 34c0 18 78 18 78 0M0 55c0 18 78 18 78 0"/></g>
 <rect x="162" y="46" width="100" height="128" rx="12" fill="#e1f4ec"/><g stroke="#22625d" stroke-width="4" stroke-linecap="round"><path d="M180 64h37M180 145h61M180 156h34"/></g><path fill="#79c5b6" stroke="#22625d" stroke-width="2" d="M180 112l7-25 16 6 6-10 14 17 20 9v9h-64z"/><path stroke="#22625d" stroke-width="2" d="M180 112h63m-36-16 7-5m-1 10 6-5"/><g transform="translate(282 125)"><rect width="72" height="80" rx="14" fill="#ffb787"/><path d="M18 45l13 12 23-29" stroke="#173942" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></svg></header>
 <main><h2>Выберите задание</h2><div class="cards">
-<a class="card" href="task1.html"><div class="row"><small>ЗАДАНИЕ 01</small><div class="icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/></svg></div></div><h3>База данных</h3><p>Создайте таблицы, импортируйте данные из Excel и отправьте результат в Gogs. Внутри пять видеоуроков.</p></a>
+<a class="card" href="task1.html"><div class="row"><small>ЗАДАНИЕ 01</small><div class="icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/></svg></div></div><h3>База данных</h3><p>Создайте проект, базу и таблицы, импортируйте данные из Excel и отправьте результат в Gogs. Внутри пять видеоуроков.</p></a>
 <a class="card" href="task2.html"><div class="row"><small>ЗАДАНИЕ 02</small><div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div></div><h3>Каталог товаров</h3><p>Подключите базу к WinForms, создайте карточки обуви, рассчитайте скидку и подсветите низкий остаток.</p></a>
 <a class="card" href="task3.html"><div class="row"><small>ЗАДАНИЕ 03</small><div class="icon"><svg viewBox="0 0 24 24"><path d="M2 3h3l3 13h11l3-9H6M10 11h7"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg></div></div><h3>Оформление заказа</h3><p>Настройте вход, поиск и выбор размера. Соберите корзину в отдельном окне и сохраните заказ через EF.</p></a></div>
 <section id="materials"><h2>КИМ и приложения</h2><div class="files">
@@ -26,7 +26,7 @@ h2{font-size:29px;margin:34px 0 18px}.cards,.files{display:grid;grid-template-co
 <div class="footer">Галочки сохраняются в текущем браузере. При открытии с диска браузер может хранить отметки отдельно для каждой страницы.</div>
 <script>
 const cards=document.querySelectorAll('.card'),get=k=>{try{return localStorage.getItem(k)}catch{return null}};
-function refresh(){cards.forEach((card,i)=>{const max=[9,9,4][i],total=[0,14,9][i],key='chudo-obuv-'+(i+1)+'-v1-';let count=0;
+function refresh(){cards.forEach((card,i)=>{const max=[10,9,4][i],total=[0,14,9][i],key='chudo-obuv-'+(i+1)+'-v1-';let count=0;
 for(let j=1;j<=max;j++)count+=Number(get(key+'part'+(j+(i===2||i===0&&j>=5?1:0)))==='1');
 for(let j=1;j<=total;j++)count+=Number(get(key+'test'+j)==='1');
 let info=card.querySelector('.info')||card.appendChild(document.createElement('div'));info.className='info';
