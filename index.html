@@ -26,8 +26,8 @@ h2{font-size:29px;margin:34px 0 18px}.cards,.files{display:grid;grid-template-co
 <div class="footer">Галочки сохраняются в текущем браузере. При открытии с диска браузер может хранить отметки отдельно для каждой страницы.</div>
 <script>
 const cards=document.querySelectorAll('.card'),get=k=>{try{return localStorage.getItem(k)}catch{return null}};
-function refresh(){cards.forEach((card,i)=>{const max=[8,9,5][i],total=[0,13,8][i],key='chudo-obuv-'+(i+1)+'-v1-';let count=0;
-for(let j=1;j<=max;j++)count+=Number(get(key+'part'+(j+(i===0&&j>=5?1:0)))==='1');
+function refresh(){cards.forEach((card,i)=>{const max=[8,9,4][i],total=[0,13,8][i],key='chudo-obuv-'+(i+1)+'-v1-';let count=0;
+for(let j=1;j<=max;j++)count+=Number(get(key+'part'+(j+(i===2||i===0&&j>=5?1:0)))==='1');
 for(let j=1;j<=total;j++)count+=Number(get(key+'test'+j)==='1');
 let info=card.querySelector('.info')||card.appendChild(document.createElement('div'));info.className='info';
 info.innerHTML='<div class="meter">'+(location.protocol==='file:'?'Разделов '+max+' · Галочек '+(total+max):'Отмечено '+count+' из '+(max+total))+'</div>'+(location.protocol==='file:'?'<div style="height:16px"></div>':'<progress max="'+(max+total)+'" value="'+count+'"></progress>')+'<div class="open row">'+(count?'Продолжить':'Открыть задание')+'<span>→</span></div>'})}
